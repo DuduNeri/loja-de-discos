@@ -138,6 +138,55 @@
             </span>
         </header>
 
+        <section id="secaoCadastro" class="py-4">
+            <h2 class="h4 mb-3">Cadastro de produtos</h2>
+
+            <form id="formularioProduto" novalidate>
+                <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <label for="campoNome" class="form-label">Nome do produto</label>
+                        <input type="text" class="form-control" id="campoNome">
+                        <div class="invalid-feedback" id="erroNome"></div>
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <label for="campoCategoria" class="form-label">Categoria</label>
+                        <select class="form-select" id="campoCategoria">
+                            <option value="">Selecione...</option>
+                            <option value="Cordas">Cordas</option>
+                            <option value="Percussão">Percussão</option>
+                            <option value="Acessórios">Acessórios</option>
+                        </select>
+                        <div class="invalid-feedback" id="erroCategoria"></div>
+                    </div>
+
+                    <div class="col-12 col-md-4">
+                        <label for="campoPreco" class="form-label">Preço (R$)</label>
+                        <input type="number" class="form-control" id="campoPreco" step="0.01">
+                        <div class="invalid-feedback" id="erroPreco"></div>
+                    </div>
+
+                    <div class="col-12 col-md-4">
+                        <label for="campoDesconto" class="form-label">Desconto (%)</label>
+                        <input type="number" class="form-control" id="campoDesconto">
+                        <div class="invalid-feedback" id="erroDesconto"></div>
+                    </div>
+
+                    <div class="col-12 col-md-4">
+                        <label for="campoAcabamento" class="form-label">Acabamento</label>
+                        <input type="text" class="form-control" id="campoAcabamento">
+                        <div class="invalid-feedback" id="erroAcabamento"></div>
+                    </div>
+                </div>
+
+                <div class="d-flex flex-wrap gap-2 mt-3">
+                    <button type="submit" class="btn btn-primary" id="botaoPrincipal">Cadastrar produto</button>
+                    <button type="button" class="btn btn-secondary d-none" id="botaoCancelarEdicao">Cancelar
+                        edição</button>
+                </div>
+            </form>
+        </section>
+
         <div class="alert alert-info alert-dismissible fade show" role="alert">
             <i class="bi bi-info-circle me-1"></i>
             Cadastre um produto para começar. O próximo ID será gerado automaticamente.
