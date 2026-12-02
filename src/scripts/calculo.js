@@ -1,14 +1,14 @@
-function calcularPrecoFinal(preco, desconto) {
+export function calcularPrecoFinal(preco, desconto) {
   return preco - (preco * desconto / 100);
 }
 
-function formatarMoeda(valor) {
+export function formatarMoeda(valor) {
   return valor.toLocaleString('pt-BR', {
     style: 'currency',
     currency: 'BRL'
   });
 }
 
-function formatarPercentual(valor) {
+export function formatarPercentual(valor) {
   return valor.toLocaleString('pt-BR', { maximumFractionDigits: 2 }) + '%';
 }
