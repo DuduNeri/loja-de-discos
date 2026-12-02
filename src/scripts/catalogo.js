@@ -10,12 +10,22 @@ const estiloPadrao = { badge: "text-bg-secondary", fundo: "bg-secondary-subtle",
 
 const listaProdutos = document.getElementById("listaProdutos");
 
+const detalheId = document.getElementById("detalheId");
+const detalheNome = document.getElementById("detalheNome");
+const detalheCategoria = document.getElementById("detalheCategoria");
+const detalhePreco = document.getElementById("detalhePreco");
+const detalheDesconto = document.getElementById("detalheDesconto");
+const detalheAcabamento = document.getElementById("detalheAcabamento");
+const detalhePrecoFinal = document.getElementById("detalhePrecoFinal");
+
 function criarCard(produto) {
     const estilo = estiloCategoria[produto.categoria] || estiloPadrao;
     const temDesconto = produto.desconto > 0;
+
     const badgeDesconto = temDesconto
         ? `<span class="badge text-bg-success">-${formatarPercentual(produto.desconto)}</span>`
         : `<span class="badge text-bg-secondary">Sem desconto</span>`;
+
     const precoOriginal = temDesconto
         ? `<p class="mb-0 small text-body-secondary text-decoration-line-through">${formatarMoeda(produto.preco)}</p>`
         : `<p class="mb-0 small">&nbsp;</p>`;
@@ -25,7 +35,7 @@ function criarCard(produto) {
             <article class="card h-100 border-secondary-subtle shadow-sm">
                 <div class="ratio ratio-16x9 ${estilo.fundo} rounded-top">
                     <div class="d-flex align-items-center justify-content-center">
-                        <i class="bi ${estilo.icone} display-3 ${estilo.texto}"></i>
+                        <i class="bi ${estilo.icone} display-3 ${estilo.texto}" aria-hidden="true"></i>
                     </div>
                 </div>
                 <div class="card-body">
@@ -35,10 +45,23 @@ function criarCard(produto) {
                     </div>
                     <h3 class="h5 card-title">${produto.nome}</h3>
                     <p class="card-text small text-body-secondary mb-3">
-                        <i class="bi bi-brush me-1"></i>Acabamento: ${produto.acabamento}
+                        <i class="bi bi-brush me-1" aria-hidden="true"></i>Acabamento: ${produto.acabamento}
                     </p>
                     ${precoOriginal}
                     <p class="h4 fw-bold text-success mb-0">${formatarMoeda(calcularPrecoFinal(produto.preco, produto.desconto))}</p>
+                </div>
+                <div class="card-footer bg-transparent border-secondary-subtle d-flex gap-2">
+                    <button type="button" class="btn btn-outline-info btn-sm flex-fill" data-bs-toggle="modal"
+                        data-bs-target="#modalDetalhes" data-id-detalhe="${produto.id}">
+                        <i class="bi bi-eye me-1" aria-hidden="true"></i>Detalhes
+                    </button>
+                    <button type="button" class="btn btn-outline-warning btn-sm" title="Editar">
+                        <i class="bi bi-pencil" aria-hidden="true"></i><span class="visually-hidden">Editar</span>
+                    </button>
+                    <button type="button" class="btn btn-outline-danger btn-sm" title="Excluir"
+                        data-bs-toggle="modal" data-bs-target="#modalExcluir">
+                        <i class="bi bi-trash" aria-hidden="true"></i><span class="visually-hidden">Excluir</span>
+                    </button>
                 </div>
             </article>
         </div>`;
@@ -47,5 +70,31 @@ function criarCard(produto) {
 function listarCatalogo() {
     listaProdutos.innerHTML = produtos.map(criarCard).join("");
 }
+
+function preencherModalDetalhes(idProduto) {
+    const produto = produtos.find(function (p) {
+        return p.id === idProduto;
+    });
+    if (!produto) {
+        return;
+    }
+
+    detalheId.textContent = produto.id;
+    detalheNome.textContent = produto.nome;
+    detalheCategoria.textContent = produto.categoria;
+    detalhePreco.textContent = formatarMoeda(produto.preco);
+    detalheDesconto.textContent = formatarPercentual(produto.desconto);
+    detalheAcabamento.textContent = produto.acabamento;
+    detalhePrecoFinal.textContent = formatarMoeda(calcularPrecoFinal(produto.preco, produto.desconto));
+}
+
+listaProdutos.addEventListener("click", function (evento) {
+    const botao = evento.target.closest("[data-id-detalhe]");
+    if (!botao) {
+        return;
+    }
+    const idProduto = Number(botao.getAttribute("data-id-detalhe"));
+    preencherModalDetalhes(idProduto);
+});
 
 listarCatalogo();
