@@ -22,7 +22,6 @@
         --bs-btn-active-border-color: #9ad94e;
     }
 
-    /* Lilás claro */
     .btn-outline-lilas {
         --bs-btn-color: #d9b8ff;
         --bs-btn-border-color: #d9b8ff;
@@ -59,37 +58,19 @@
                 <i class="bi bi-music-note-beamed me-1" style="color:#b18cff; -webkit-text-fill-color: initial;"></i>
                 Loja Som do Campus
             </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
-                aria-controls="menuPrincipal" aria-expanded="false" aria-label="Alternar navegação">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="menuPrincipal">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="nav-link" href="#secaoCadastro">
-                            <i class="bi bi-plus-circle me-1"></i>Cadastro
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#secaoCatalogo">
-                            <i class="bi bi-grid me-1"></i>Catálogo
-                        </a>
-                    </li>
-                </ul>
-            </div>
+
         </div>
     </nav>
 
     <main class="container py-3" id="topo">
-
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb small">
                 <li class="breadcrumb-item"><a href="#topo" class="text-decoration-none">Início</a></li>
-                <li class="breadcrumb-item active" aria-current="page">Catálogo</li>
+                <li class="breadcrumb-item active" class="text-decoration-none" aria-current="page"><a
+                        href="catalogo.html" class="text-decoration-none" style="color: #fff;">Catálogo</a></li>
             </ol>
         </nav>
 
-        <!-- HERO (grid, tipografia, botões e "onda" só com utilitários) -->
         <header class="row justify-content-center text-center py-5 g-0">
             <div class="col-12 col-lg-9">
                 <h1 class="display-5 fw-bold mb-2"
@@ -107,15 +88,6 @@
                     calculado na hora.
                 </p>
 
-                <div class="d-flex flex-wrap justify-content-center gap-2 mt-3">
-                    <a href="#secaoCadastro" class="btn btn-outline-lilas btn-lg px-4">
-                        <i class="bi bi-plus-circle me-1"></i>Cadastrar agora
-                    </a>
-                    <a href="#secaoCatalogo" class="btn btn-outline-limao btn-lg px-4">
-                        <i class="bi bi-grid me-1"></i>Explorar catálogo
-                    </a>
-                </div>
-
                 <div class="d-inline-flex align-items-end gap-1 mt-4" aria-hidden="true" style="height: 26px;">
                     <span class="rounded-1 d-inline-block"
                         style="width:5px; height:8px;  background: linear-gradient(180deg,#b18cff,#5aa9ff); animation: pulsar 1.1s ease-in-out infinite;"></span>
@@ -132,10 +104,6 @@
                 </div>
 
             </div>
-
-            <span class="badge rounded-pill mb-3 mt-3 d-inline-block  " style="min-width: 260px; max-width: 400px;">
-                <i class="bi bi-stars me-1"></i>Desenvolvimento Front-End II
-            </span>
         </header>
 
         <section id="secaoCadastro" class="py-4">
@@ -180,7 +148,7 @@
                 </div>
 
                 <div class="d-flex flex-wrap gap-2 mt-3">
-                    <button type="submit" class="btn btn-primary" id="botaoPrincipal">Cadastrar produto</button>
+                    <button type="submit" class="btn btn-outline-limao" id="botaoPrincipal">Cadastrar produto</button>
                     <button type="button" class="btn btn-secondary d-none" id="botaoCancelarEdicao">Cancelar
                         edição</button>
                 </div>
@@ -195,8 +163,19 @@
 
     </main>
 
+    <footer class="border-top bg-body-tertiary py-4 mt-4">
+        <div
+            class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 small text-body-secondary">
+            <span><i class="bi bi-music-note-beamed me-1"></i>Loja Som do Campus</span>
+            <span>IFPI Campus São Raimundo Nonato · Desenvolvimento Front-End II</span>
+            <a href="#topo" class="link-secondary text-decoration-none">Voltar ao topo <i
+                    class="bi bi-arrow-up"></i></a>
+        </div>
+    </footer>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="./scripts/calculo.js"></script>
+    <script src="./scripts/script.js"></script>
 </body>
 
 </html>

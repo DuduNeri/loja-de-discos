@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Catálogo | Loja Som do Campus</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-body text-body">
+
+    <nav class="navbar navbar-expand-lg bg-body-tertiary bg-opacity-75 border-bottom border-secondary sticky-top shadow-sm"
+        data-bs-theme="dark" style="backdrop-filter: blur(12px);">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#topo"
+                style="background: linear-gradient(90deg,#b18cff,#5aa9ff); -webkit-background-clip: text; background-clip: text; color: transparent;">
+                <i class="bi bi-music-note-beamed me-1" style="color:#b18cff; -webkit-text-fill-color: initial;"></i>
+                Loja Som do Campus
+            </a>
+
+        </div>
+    </nav>
+
+    <main class="container py-3" id="topo">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb small">
+                <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none"
+                        style="color: #ffff;">Início</a></li>
+                <li class="breadcrumb-item active" class="text-decoration-none" aria-current="page"><a href="index.html"
+                        class="text-decoration-none">Catálogo</a></li>
+            </ol>
+        </nav>
+
+        <header class="text-center py-4">
+            <h1 class="display-5 fw-bold text-primary-emphasis mb-2">Catálogo de instrumentos</h1>
+            <p class="lead text-body-secondary mx-auto col-lg-7">
+                Cordas, percussão e acessórios do Campus São Raimundo Nonato, com o preço final já calculado.
+            </p>
+        </header>
+
+        <section id="catalogo" class="pb-3">
+            <form class="row g-2 align-items-end mb-4" id="formularioFiltros" role="search">
+                <div class="col-12 col-md-5">
+                    <label for="filtroBusca" class="form-label small text-body-secondary">Buscar produto</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-search"></i></span>
+                        <input type="search" class="form-control" id="filtroBusca" placeholder="Ex.: violão">
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-3">
+                    <label for="filtroCategoria" class="form-label small text-body-secondary">Categoria</label>
+                    <select class="form-select" id="filtroCategoria">
+                        <option value="">Todas</option>
+                        <option value="Cordas">Cordas</option>
+                        <option value="Percussão">Percussão</option>
+                        <option value="Acessórios">Acessórios</option>
+                    </select>
+                </div>
+
+                <div class="col-6 col-md-3">
+                    <label for="filtroOrdem" class="form-label small text-body-secondary">Ordenar por</label>
+                    <select class="form-select" id="filtroOrdem">
+                        <option value="nome">Nome (A-Z)</option>
+                        <option value="menor">Menor preço final</option>
+                        <option value="maior">Maior preço final</option>
+                        <option value="desconto">Maior desconto</option>
+                    </select>
+                </div>
+            </form>
+
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4" id="listaProdutos">
+                <div class="col" data-id="1" data-categoria="Cordas">
+                    <article class="card h-100 border-secondary-subtle shadow-sm">
+                        <div
+                            class="ratio ratio-16x9 bg-primary-subtle rounded-top d-flex align-items-center justify-content-center">
+                            <div class="d-flex align-items-center justify-content-center">
+                                <i class="bi bi-music-note-list display-3 text-primary-emphasis"></i>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <span class="badge text-bg-primary">Cordas</span>
+                                <span class="badge text-bg-success">-10%</span>
+                            </div>
+                            <h3 class="h5 card-title">Violão Acústico</h3>
+                            <p class="card-text small text-body-secondary mb-3">
+                                <i class="bi bi-brush me-1"></i>Acabamento: verniz fosco
+                            </p>
+                            <p class="mb-0 small text-body-secondary text-decoration-line-through">R$ 899,90</p>
+                            <p class="h4 fw-bold text-success mb-0">R$ 809,91</p>
+                        </div>
+                        <div class="card-footer bg-transparent border-secondary-subtle d-flex gap-2">
+                            <button type="button" class="btn btn-outline-info btn-sm flex-fill" data-bs-toggle="modal"
+                                data-bs-target="#modalDetalhes">
+                                <i class="bi bi-eye me-1"></i>Detalhes
+                            </button>
+                            <button type="button" class="btn btn-outline-warning btn-sm" title="Editar">
+                                <i class="bi bi-pencil"></i><span class="visually-hidden">Editar</span>
+                            </button>
+                            <button type="button" class="btn btn-outline-danger btn-sm" title="Excluir"
+                                data-bs-toggle="modal" data-bs-target="#modalExcluir">
+                                <i class="bi bi-trash"></i><span class="visually-hidden">Excluir</span>
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <div class="text-center py-5 d-none" id="catalogoVazio">
+                <i class="bi bi-inbox display-1 text-body-secondary"></i>
+                <h3 class="h5 mt-3">Nenhum produto encontrado</h3>
+                <p class="text-body-secondary">Ajuste os filtros ou cadastre um novo produto.</p>
+                <a href="index.html" class="btn btn-outline-success">Cadastrar produto</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-top bg-body-tertiary py-4 mt-4">
+        <div
+            class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 small text-body-secondary">
+            <span><i class="bi bi-music-note-beamed me-1"></i>Loja Som do Campus</span>
+            <span>IFPI Campus São Raimundo Nonato · Desenvolvimento Front-End II</span>
+            <a href="#topo" class="link-secondary text-decoration-none">Voltar ao topo <i
+                    class="bi bi-arrow-up"></i></a>
+        </div>
+    </footer>
+
+    <div class="modal fade" id="modalDetalhes" tabindex="-1" aria-labelledby="tituloDetalhes" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title h5" id="tituloDetalhes">Detalhes do produto</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body">
+                    <dl class="row mb-0">
+                        <dt class="col-5">ID</dt>
+                        <dd class="col-7" id="detalheId">-</dd>
+                        <dt class="col-5">Nome</dt>
+                        <dd class="col-7" id="detalheNome">-</dd>
+                        <dt class="col-5">Categoria</dt>
+                        <dd class="col-7" id="detalheCategoria">-</dd>
+                        <dt class="col-5">Preço</dt>
+                        <dd class="col-7" id="detalhePreco">-</dd>
+                        <dt class="col-5">Desconto</dt>
+                        <dd class="col-7" id="detalheDesconto">-</dd>
+                        <dt class="col-5">Acabamento</dt>
+                        <dd class="col-7" id="detalheAcabamento">-</dd>
+                        <dt class="col-5">Preço final</dt>
+                        <dd class="col-7 fw-bold text-success mb-0" id="detalhePrecoFinal">-</dd>
+                    </dl>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalExcluir" tabindex="-1" aria-labelledby="tituloExcluir" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title h5" id="tituloExcluir">Excluir produto</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="mb-0">Tem certeza que deseja excluir este produto? Essa ação não pode ser desfeita.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-danger" id="botaoConfirmarExclusao">Excluir</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
