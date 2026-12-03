@@ -67,10 +67,6 @@ function criarCard(produto) {
         </div>`;
 }
 
-function listarCatalogo() {
-    listaProdutos.innerHTML = produtos.map(criarCard).join("");
-}
-
 function preencherModalDetalhes(idProduto) {
     const produto = produtos.find(function (p) {
         return p.id === idProduto;
@@ -96,5 +92,14 @@ listaProdutos.addEventListener("click", function (evento) {
     const idProduto = Number(botao.getAttribute("data-id-detalhe"));
     preencherModalDetalhes(idProduto);
 });
+
+function listarCatalogo() {
+    const maisRecentesPrimeiro = [...produtos].sort(function (a, b) {
+        return b.id - a.id;
+    });
+    listaProdutos.innerHTML = maisRecentesPrimeiro.map(criarCard).join("");
+}
+
+window.listarCatalogo = listarCatalogo;
 
 listarCatalogo();

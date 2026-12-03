@@ -1,4 +1,4 @@
-import { produtos } from './database.js';
+import { produtos, proximoId } from './database.js';
 
 const campoNome = document.querySelector("#campoNome");
 const campoCategoria = document.querySelector("#campoCategoria");
@@ -14,7 +14,7 @@ const erroDesconto = document.querySelector("#erroDesconto");
 const erroAcabamento = document.querySelector("#erroAcabamento");
 
 const areaMensagens = document.querySelector("#areaMensagens");
-
+//
 function limparErros() {
     erroNome.textContent = "";
     erroCategoria.textContent = "";
@@ -45,7 +45,7 @@ function mostrarMensagem(texto, tipo) {
 
     areaMensagens.appendChild(alerta);
 }
-
+//Função que valida os campos
 function validarCampos() {
     limparErros();
     let valido = true;
@@ -101,7 +101,7 @@ function validarCampos() {
 
     return valido;
 }
-
+// Cadastrar o produto 
 function cadastrarProduto() {
     if (!validarCampos()) {
         return; 
@@ -115,7 +115,7 @@ function cadastrarProduto() {
         desconto: Number(campoDesconto.value),
         acabamento: campoAcabamento.value.trim()
     };
-
+    
     produtos.push(novoProduto); 
     proximoId.valor++;          
 
@@ -132,7 +132,7 @@ function cadastrarProduto() {
         window.listarCatalogo();
     }
 }
-
+// Evento de click que chama a função de cadastro 
 cadastrarProd.addEventListener("click", function (evento) {
     evento.preventDefault();
     cadastrarProduto();
