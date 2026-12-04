@@ -14,7 +14,7 @@ const erroDesconto = document.querySelector("#erroDesconto");
 const erroAcabamento = document.querySelector("#erroAcabamento");
 
 const areaMensagens = document.querySelector("#areaMensagens");
-//
+
 function limparErros() {
     erroNome.textContent = "";
     erroCategoria.textContent = "";
@@ -104,7 +104,7 @@ function validarCampos() {
 // Cadastrar o produto 
 function cadastrarProduto() {
     if (!validarCampos()) {
-        return; 
+        return;
     }
 
     const novoProduto = {
@@ -115,9 +115,9 @@ function cadastrarProduto() {
         desconto: Number(campoDesconto.value),
         acabamento: campoAcabamento.value.trim()
     };
-    
-    produtos.push(novoProduto); 
-    proximoId.valor++;          
+
+    produtos.push(novoProduto);
+    proximoId.valor++;
 
     mostrarMensagem("Produto cadastrado com sucesso!", "success");
 
@@ -132,6 +132,7 @@ function cadastrarProduto() {
         window.listarCatalogo();
     }
 }
+
 // Evento de click que chama a função de cadastro 
 cadastrarProd.addEventListener("click", function (evento) {
     evento.preventDefault();
