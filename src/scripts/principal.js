@@ -472,30 +472,10 @@ function ordenarProdutos(lista) {
 }
 
 // CONTADORES
-function contarInstrumentosDeCordas() {
+function contarPorCategoria(categoria) {
     let quantidade = 0;
     for (const produto of produtos) {
-        if (produto.categoria === "Cordas") {
-            quantidade++;
-        }
-    }
-    return quantidade;
-}
-
-function contarInstrumentosDePercussao() {
-    let quantidade = 0;
-    for (const produto of produtos) {
-        if (produto.categoria === "Percussão") {
-            quantidade++;
-        }
-    }
-    return quantidade;
-}
-
-function contarAcessorios() {
-    let quantidade = 0;
-    for (const produto of produtos) {
-        if (produto.categoria === "Acessórios") {
+        if (produto.categoria === categoria) {
             quantidade++;
         }
     }
@@ -503,12 +483,11 @@ function contarAcessorios() {
 }
 
 function atualizarContadores(quantidadeExibida) {
-    // Total e cordas olham o array completo; só "exibidos" acompanha a busca e o filtro
     contadorTotal.textContent = "Total cadastrado: " + produtos.length;
     contadorExibidos.textContent = "Exibidos: " + quantidadeExibida;
-    contadorCordas.textContent = "Instrumentos de cordas: " + contarInstrumentosDeCordas();
-    contadorPercussao.textContent = "Instrumentos de percussão: " + contarInstrumentosDePercussao();
-    condadorAcessorio.textContent = "Instrumentos de percussão: " + contarAcessorios();
+    contadorCordas.textContent = "Instrumentos de cordas: " + contarPorCategoria("Cordas");
+    contadorPercussao.textContent = "Instrumentos de percussão: " + contarPorCategoria("Percussão");
+    contadorAcessorios.textContent = "Instrumentos de acessórios: " + contarPorCategoria("Acessórios");
 }
 
 // LISTAGEM DO CATÁLOGO
