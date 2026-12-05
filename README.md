@@ -47,10 +47,6 @@ O projeto usa `type="module"`, então ele **precisa ser aberto por um servidor l
    cd loja-de-discos
    ```
 2. Abra a pasta no VS Code e inicie com a extensão **Live Server** (botão "Go Live"), ou rode um servidor simples:
-   ```bash
-   npx serve .
-   ```
-3. Acesse o endereço indicado no terminal, por exemplo `http://localhost:3000`.
 
 ## Como usar
 
