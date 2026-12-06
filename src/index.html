@@ -12,6 +12,7 @@
 
 <body class="bg-body text-body">
 
+    <!-- NAVBAR -->
     <nav
         class="navbar navbar-expand-lg bg-body-tertiary bg-opacity-75 border-bottom border-secondary sticky-top shadow-sm navbar-blur">
         <div class="container">
@@ -19,18 +20,23 @@
                 <i class="bi bi-music-note-beamed me-1"></i>Loja Som do Campus
             </a>
 
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
-                aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menu">
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse"
+                data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false"
+                aria-label="Abrir menu">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
             <div class="collapse navbar-collapse" id="menuPrincipal">
-                <ul class="navbar-nav ms-auto">
+                <ul class="navbar-nav ms-auto gap-lg-2">
                     <li class="nav-item">
-                        <a class="nav-link" href="#secaoCadastro">Cadastro</a>
+                        <a class="nav-link px-3 rounded-pill" href="#secaoCadastro">
+                            <i class="bi bi-pencil-square me-1"></i>Cadastro
+                        </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#catalogo">Catálogo</a>
+                        <a class="nav-link px-3 rounded-pill" href="#catalogo">
+                            <i class="bi bi-grid me-1"></i>Catálogo
+                        </a>
                     </li>
                 </ul>
             </div>
@@ -39,17 +45,21 @@
 
     <main class="container py-3" id="topo">
 
-        <header class="row justify-content-center text-center py-5 g-0">
+        <!-- HERO -->
+        <header class="row justify-content-center text-center py-5 my-4 g-0">
             <div class="col-12 col-lg-9">
+                <span class="badge rounded-pill text-bg-secondary mb-3 px-3 py-2 fw-normal">
+                    <i class="bi bi-geo-alt me-1"></i>IFPI · Campus São Raimundo Nonato
+                </span>
                 <h1 class="display-5 fw-bold mb-2 gradiente-titulo">Sua Loja de Instrumentos do IFPI</h1>
                 <p class="h4 fw-bold mb-3 gradiente-titulo">Campus São Raimundo Nonato</p>
 
-                <p class="lead text-body-secondary mx-auto" style="max-width: 620px;">
+                <p class="lead text-body-secondary mx-auto mb-4" style="max-width: 620px;">
                     Cadastre, edite e encontre instrumentos de cordas, percussão e acessórios — tudo com preço final
                     calculado na hora.
                 </p>
 
-                <div class="d-inline-flex align-items-end gap-1 mt-4 barras-som" aria-hidden="true">
+                <div class="d-inline-flex align-items-end gap-1 mt-2 barras-som" aria-hidden="true">
                     <span class="rounded-1 d-inline-block barra-som"></span>
                     <span class="rounded-1 d-inline-block barra-som"></span>
                     <span class="rounded-1 d-inline-block barra-som"></span>
@@ -60,170 +70,233 @@
             </div>
         </header>
 
-        <!--  SEÇÃO DE CADASTRO  -->
+        <!-- SEÇÃO DE CADASTRO -->
         <section id="secaoCadastro" class="py-4">
-            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-                <h2 class="h4 mb-0">Cadastro de produtos</h2>
-                <button type="button" class="btn btn-outline-secondary" id="botaoAlternarFormulario">Ocultar
-                    formulário</button>
+            <div class="card bg-body-tertiary border-secondary-subtle shadow-sm rounded-4">
+                <div class="card-body p-4 p-lg-5">
+
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                            <h2 class="h4 mb-0">Cadastro de produtos</h2>
+                        </div>
+                        <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3"
+                            id="botaoAlternarFormulario">
+                            <i class="bi me-1"></i>Ocultar formulário
+                        </button>
+                    </div>
+
+                    <div id="areaFormulario">
+                        <h3 class="h6 text-uppercase text-body-secondary fw-semibold mb-3" id="tituloFormulario">
+                            Cadastrar novo produto
+                        </h3>
+
+                        <form id="formularioProduto" novalidate>
+                            <div class="row g-3">
+                                <div class="col-12 col-md-6">
+                                    <label for="campoNome" class="form-label small fw-semibold">Nome do produto</label>
+                                    <input type="text" class="form-control" id="campoNome"
+                                        placeholder="Ex.: Violão clássico">
+                                    <div class="invalid-feedback" id="erroNome"></div>
+                                </div>
+
+                                <div class="col-12 col-md-6">
+                                    <label for="campoCategoria" class="form-label small fw-semibold">Categoria</label>
+                                    <select class="form-select" id="campoCategoria">
+                                        <option value="">Selecione...</option>
+                                        <option value="Cordas">Cordas</option>
+                                        <option value="Percussão">Percussão</option>
+                                        <option value="Acessórios">Acessórios</option>
+                                    </select>
+                                    <div class="invalid-feedback" id="erroCategoria"></div>
+                                </div>
+
+                                <div class="col-12 col-md-4">
+                                    <label for="campoPreco" class="form-label small fw-semibold">Preço (R$)</label>
+                                    <input type="number" class="form-control" id="campoPreco" step="any"
+                                        placeholder="0,00">
+                                    <div class="invalid-feedback" id="erroPreco"></div>
+                                </div>
+
+                                <div class="col-12 col-md-4">
+                                    <label for="campoDesconto" class="form-label small fw-semibold">Desconto (%)</label>
+                                    <input type="number" class="form-control" id="campoDesconto" step="any"
+                                        placeholder="0">
+                                    <div class="invalid-feedback" id="erroDesconto"></div>
+                                </div>
+
+                                <div class="col-12 col-md-4">
+                                    <label for="campoAcabamento" class="form-label small fw-semibold">Acabamento</label>
+                                    <input type="text" class="form-control" id="campoAcabamento"
+                                        placeholder="Ex.: Natural">
+                                    <div class="invalid-feedback" id="erroAcabamento"></div>
+                                </div>
+                            </div>
+
+                            <div class="d-flex flex-wrap gap-2 mt-4 pt-2 border-top border-secondary-subtle">
+                                <button type="submit" class="btn btn-outline-limao px-4" id="botaoPrincipal">
+                                    <i class="bi bi-check2-circle me-1"></i>Cadastrar produto
+                                </button>
+                                <button type="button" class="btn btn-outline-secondary d-none" id="botaoCancelarEdicao">
+                                    <i class="bi bi-x-circle me-1"></i>Cancelar edição
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <div id="areaMensagens" aria-live="polite" class="mt-3"></div>
+
+        <hr class="my-5 border-secondary-subtle">
+
+        <!-- CATÁLOGO -->
+        <section id="catalogo" class="pb-3">
+            <div class="text-center mb-4">
+                <h2 class="display-6 fw-bold text-primary-emphasis mb-2">Catálogo de instrumentos</h2>
+                <p class="text-body-secondary mb-0">Explore os produtos cadastrados, filtre por categoria e ordene por
+                    preço.</p>
             </div>
 
-            <div id="areaFormulario">
-                <h3 class="h5 mb-3" id="tituloFormulario">Cadastrar novo produto</h3>
+            <!-- Contadores -->
+            <div class="d-flex flex-wrap justify-content-center gap-2 mb-4" aria-live="polite">
+                <span class="badge text-bg-secondary fs-6 px-3 py-2 rounded-pill" id="contadorTotal">
+                    <i class="bi bi-box-seam me-1"></i>Total cadastrado: 0
+                </span>
+                <span class="badge text-bg-secondary fs-6 px-3 py-2 rounded-pill" id="contadorExibidos">
+                    <i class="bi bi-eye me-1"></i>Exibidos: 0
+                </span>
+                <span class="badge badge-azul fs-6 px-3 py-2 rounded-pill" id="contadorCordas">
+                    <i class="bi bi-music-note me-1"></i>Cordas: 0
+                </span>
+                <span class="badge badge-azul fs-6 px-3 py-2 rounded-pill" id="contadorPercussao">
+                    <i class="bi bi-disc me-1"></i>Percussão: 0
+                </span>
+                <span class="badge badge-azul fs-6 px-3 py-2 rounded-pill" id="contadorAcessorios">
+                    <i class="bi bi-tools me-1"></i>Acessórios: 0
+                </span>
+            </div>
 
-                <form id="formularioProduto" novalidate>
-                    <div class="row g-3">
-                        <div class="col-12 col-md-6">
-                            <label for="campoNome" class="form-label">Nome do produto</label>
-                            <input type="text" class="form-control" id="campoNome">
-                            <div class="invalid-feedback" id="erroNome"></div>
+            <!-- Filtros -->
+            <form class="card bg-body-tertiary border-secondary-subtle shadow-sm rounded-4 mb-4" id="formularioFiltros"
+                role="search">
+                <div class="card-body p-3 p-md-4">
+                    <div class="row g-3 align-items-end">
+                        <div class="col-12 col-md-5">
+                            <label for="filtroBusca" class="form-label small text-body-secondary fw-semibold">
+                                <i class="bi bi-search me-1"></i>Buscar produto
+                            </label>
+                            <input type="search" class="form-control" id="filtroBusca" placeholder="Ex.: violão">
                         </div>
 
-                        <div class="col-12 col-md-6">
-                            <label for="campoCategoria" class="form-label">Categoria</label>
-                            <select class="form-select" id="campoCategoria">
-                                <option value="">Selecione...</option>
+                        <div class="col-6 col-md-4">
+                            <label for="filtroCategoria" class="form-label small text-body-secondary fw-semibold">
+                                <i class="bi bi-tag me-1"></i>Categoria
+                            </label>
+                            <select class="form-select" id="filtroCategoria">
+                                <option value="">Todas as categorias</option>
                                 <option value="Cordas">Cordas</option>
                                 <option value="Percussão">Percussão</option>
                                 <option value="Acessórios">Acessórios</option>
                             </select>
-                            <div class="invalid-feedback" id="erroCategoria"></div>
                         </div>
 
-                        <div class="col-12 col-md-4">
-                            <label for="campoPreco" class="form-label">Preço (R$)</label>
-                            <input type="number" class="form-control" id="campoPreco" step="any">
-                            <div class="invalid-feedback" id="erroPreco"></div>
-                        </div>
-
-                        <div class="col-12 col-md-4">
-                            <label for="campoDesconto" class="form-label">Desconto (%)</label>
-                            <input type="number" class="form-control" id="campoDesconto" step="any">
-                            <div class="invalid-feedback" id="erroDesconto"></div>
-                        </div>
-
-                        <div class="col-12 col-md-4">
-                            <label for="campoAcabamento" class="form-label">Acabamento</label>
-                            <input type="text" class="form-control" id="campoAcabamento">
-                            <div class="invalid-feedback" id="erroAcabamento"></div>
+                        <div class="col-6 col-md-3">
+                            <label for="filtroOrdem" class="form-label small text-body-secondary fw-semibold">
+                                <i class="bi bi-sort-down me-1"></i>Ordenar por
+                            </label>
+                            <select class="form-select" id="filtroOrdem">
+                                <option value="nome">Nome (A-Z)</option>
+                                <option value="menor">Menor preço final</option>
+                                <option value="maior">Maior preço final</option>
+                                <option value="desconto">Maior desconto</option>
+                            </select>
                         </div>
                     </div>
-
-                    <div class="d-flex flex-wrap gap-2 mt-3">
-                        <button type="submit" class="btn btn-outline-limao" id="botaoPrincipal">Cadastrar
-                            produto</button>
-                        <button type="button" class="btn btn-secondary d-none" id="botaoCancelarEdicao">Cancelar
-                            edição</button>
-                    </div>
-                </form>
-            </div>
-        </section>
-
-        <div id="areaMensagens" aria-live="polite"></div>
-
-        <hr class="my-5 border-secondary">
-
-        <!--CATÁLOGO-->
-        <section id="catalogo" class="pb-3">
-            <h2 class="display-6 fw-bold text-primary-emphasis text-center mb-4">Catálogo de instrumentos</h2>
-
-            <!-- Contadores -->
-            <div class="d-flex flex-wrap justify-content-center gap-2 mb-4" aria-live="polite">
-                <span class="badge text-bg-secondary fs-6" id="contadorTotal">Total cadastrado: 0</span>
-                <span class="badge text-bg-secondary fs-6" id="contadorExibidos">Exibidos: 0</span>
-                <span class="badge badge-azul fs-6" id="contadorCordas">Instrumentos de cordas: 0</span>
-                <span class="badge badge-azul fs-6" id="contadorPercussao">Instrumentos de percussão: 0</span>
-                <span class="badge badge-azul fs-6" id="contadorAcessorios">Instrumentos de acessórios: 0</span>
-            </div>
-
-            <form class="row g-2 align-items-end mb-4" id="formularioFiltros" role="search">
-                <div class="col-12 col-md-5">
-                    <label for="filtroBusca" class="form-label small text-body-secondary">Buscar produto</label>
-                    <input type="search" class="form-control" id="filtroBusca" placeholder="Ex.: violão">
-                </div>
-
-                <div class="col-6 col-md-4">
-                    <label for="filtroCategoria" class="form-label small text-body-secondary">Categoria</label>
-                    <select class="form-select" id="filtroCategoria">
-                        <option value="">Todas as categorias</option>
-                        <option value="Cordas">Cordas</option>
-                        <option value="Percussão">Percussão</option>
-                        <option value="Acessórios">Acessórios</option>
-                    </select>
-                </div>
-
-                <div class="col-6 col-md-3">
-                    <label for="filtroOrdem" class="form-label small text-body-secondary">Ordenar por</label>
-                    <select class="form-select" id="filtroOrdem">
-                        <option value="nome">Nome (A-Z)</option>
-                        <option value="menor">Menor preço final</option>
-                        <option value="maior">Maior preço final</option>
-                        <option value="desconto">Maior desconto</option>
-                    </select>
                 </div>
             </form>
 
-            <!-- Os cards são criados pelo JavaScript -->
+            <!-- Cards criados pelo JavaScript -->
             <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4" id="listaProdutos"></div>
 
             <div class="text-center py-5 d-none" id="catalogoVazio">
                 <i class="bi bi-inbox display-1 text-body-secondary" aria-hidden="true"></i>
                 <h3 class="h5 mt-3">Nenhum produto encontrado.</h3>
                 <p class="text-body-secondary">Ajuste a busca e a categoria ou cadastre um novo produto.</p>
-                <a href="#secaoCadastro" class="btn btn-outline-success">Ir para o cadastro</a>
+                <a href="#secaoCadastro" class="btn btn-outline-success rounded-pill px-4">
+                    <i class="bi bi-plus-lg me-1"></i>Ir para o cadastro
+                </a>
             </div>
         </section>
     </main>
 
-    <!--  RODAPÉ  -->
-    <footer class="border-top bg-body-tertiary py-4 mt-4">
-        <div
-            class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 small text-body-secondary">
-            <span>Loja Som do Campus · IFPI Campus São Raimundo Nonato · Desenvolvimento Front-End II</span>
-            <span>Feito por Eduardo Neri Martins e João Dias Carneiro Neto</span>
-            <a href="#topo" class="link-secondary text-decoration-none">Voltar ao topo</a>
+    <!-- RODAPÉ -->
+    <footer class="border-top border-secondary-subtle bg-body-tertiary py-4 mt-4">
+        <div class="container">
+            <div class="row gy-2 align-items-center small text-body-secondary">
+                <div class="col-12 col-md-4">
+                    <span class="fw-semibold text-body">
+                        <i class="bi bi-music-note-beamed me-1"></i>Loja Som do Campus
+                    </span>
+                    <span class="d-block d-md-inline">· IFPI Campus São Raimundo Nonato</span>
+                </div>
+                <div class="col-12 col-md-4 text-md-center">
+                    Desenvolvimento Front-End II · Feito por Eduardo Neri Martins e João Dias Carneiro Neto
+                </div>
+                <div class="col-12 col-md-4 text-md-end">
+                    <a href="#topo" class="link-secondary text-decoration-none">
+                        <i class="bi bi-arrow-up-circle me-1"></i>Voltar ao topo
+                    </a>
+                </div>
+            </div>
         </div>
     </footer>
 
-    <!--  MODAL DETALHES  -->
+    <!-- MODAL DETALHES -->
     <div class="modal fade" id="modalDetalhes" tabindex="-1" aria-labelledby="tituloDetalhes" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h2 class="modal-title h5" id="tituloDetalhes">Detalhes do produto</h2>
+            <div class="modal-content border-secondary-subtle shadow">
+                <div class="modal-header border-secondary-subtle">
+                    <h2 class="modal-title h5" id="tituloDetalhes">
+                        <i class="bi bi-info-circle me-1"></i>Detalhes do produto
+                    </h2>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
                 </div>
                 <div class="modal-body">
                     <dl class="row mb-0">
-                        <dt class="col-5">ID</dt>
+                        <dt class="col-5 text-body-secondary fw-normal">ID</dt>
                         <dd class="col-7" id="detalheId">-</dd>
-                        <dt class="col-5">Nome</dt>
-                        <dd class="col-7" id="detalheNome">-</dd>
-                        <dt class="col-5">Categoria</dt>
+                        <dt class="col-5 text-body-secondary fw-normal">Nome</dt>
+                        <dd class="col-7 fw-semibold" id="detalheNome">-</dd>
+                        <dt class="col-5 text-body-secondary fw-normal">Categoria</dt>
                         <dd class="col-7" id="detalheCategoria">-</dd>
-                        <dt class="col-5">Preço</dt>
+                        <dt class="col-5 text-body-secondary fw-normal">Preço</dt>
                         <dd class="col-7" id="detalhePreco">-</dd>
-                        <dt class="col-5">Desconto</dt>
+                        <dt class="col-5 text-body-secondary fw-normal">Desconto</dt>
                         <dd class="col-7" id="detalheDesconto">-</dd>
-                        <dt class="col-5">Acabamento</dt>
+                        <dt class="col-5 text-body-secondary fw-normal">Acabamento</dt>
                         <dd class="col-7" id="detalheAcabamento">-</dd>
-                        <dt class="col-5">Preço final</dt>
+                        <dt class="col-5 text-body-secondary fw-normal">Preço final</dt>
                         <dd class="col-7 fw-bold text-success mb-0" id="detalhePrecoFinal">-</dd>
                     </dl>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                <div class="modal-footer border-secondary-subtle">
+                    <button type="button" class="btn btn-secondary rounded-pill px-3"
+                        data-bs-dismiss="modal">Fechar</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!--  MODAL EXCLUIR  -->
+    <!-- MODAL EXCLUIR -->
     <div class="modal fade" id="modalExcluir" tabindex="-1" aria-labelledby="tituloExcluir" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h2 class="modal-title h5" id="tituloExcluir">Excluir produto</h2>
+            <div class="modal-content border-secondary-subtle shadow">
+                <div class="modal-header border-secondary-subtle">
+                    <h2 class="modal-title h5" id="tituloExcluir">
+                        <i class="bi bi-trash me-1"></i>Excluir produto
+                    </h2>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
                 </div>
                 <div class="modal-body">
@@ -231,9 +304,12 @@
                     </p>
                     <p class="mb-0 text-body-secondary small">Essa ação não pode ser desfeita.</p>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-                    <button type="button" class="btn btn-danger" id="botaoConfirmarExclusao">Excluir</button>
+                <div class="modal-footer border-secondary-subtle">
+                    <button type="button" class="btn btn-secondary rounded-pill px-3"
+                        data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-danger rounded-pill px-3" id="botaoConfirmarExclusao">
+                        <i class="bi bi-trash me-1"></i>Excluir
+                    </button>
                 </div>
             </div>
         </div>

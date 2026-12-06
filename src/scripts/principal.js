@@ -2,7 +2,6 @@ import { produtos, proximoId } from "./database.js";
 import { calcularPrecoFinal, formatarMoeda, formatarPercentual } from "./calculo.js";
 
 //   ESTILO DE CADA CATEGORIA
-
 const estiloCategoria = {
     "Cordas": { badge: "text-bg-primary", fundo: "bg-primary-subtle", texto: "text-primary-emphasis", icone: "bi-music-note-beamed" },
     "Percussão": { badge: "text-bg-warning", fundo: "bg-warning-subtle", texto: "text-warning-emphasis", icone: "bi-disc" },
@@ -10,7 +9,7 @@ const estiloCategoria = {
 };
 const estiloPadrao = { badge: "text-bg-secondary", fundo: "bg-secondary-subtle", texto: "text-secondary-emphasis", icone: "bi-box" };
 
-// Formulário
+// FORMULÁRIO
 const botaoAlternarFormulario = document.querySelector("#botaoAlternarFormulario");
 const areaFormulario = document.querySelector("#areaFormulario");
 const tituloFormulario = document.querySelector("#tituloFormulario");
@@ -31,7 +30,7 @@ const erroAcabamento = document.querySelector("#erroAcabamento");
 
 const areaMensagens = document.querySelector("#areaMensagens");
 
-// Catálogo
+// CATALOGO
 const formularioFiltros = document.querySelector("#formularioFiltros");
 const filtroBusca = document.querySelector("#filtroBusca");
 const filtroCategoria = document.querySelector("#filtroCategoria");
@@ -39,14 +38,14 @@ const filtroOrdem = document.querySelector("#filtroOrdem");
 const listaProdutos = document.querySelector("#listaProdutos");
 const catalogoVazio = document.querySelector("#catalogoVazio");
 
-// Contadores
+// CONTADORES
 const contadorTotal = document.querySelector("#contadorTotal");
 const contadorExibidos = document.querySelector("#contadorExibidos");
 const contadorCordas = document.querySelector("#contadorCordas");
 const contadorPercussao = document.querySelector("#contadorPercussao");
 const condadorAcessorio = document.querySelector("#contadorAcessorios")
 
-// Modal de detalhes
+// MODAL DE DETALHES
 const detalheId = document.querySelector("#detalheId");
 const detalheNome = document.querySelector("#detalheNome");
 const detalheCategoria = document.querySelector("#detalheCategoria");
@@ -55,7 +54,7 @@ const detalheDesconto = document.querySelector("#detalheDesconto");
 const detalheAcabamento = document.querySelector("#detalheAcabamento");
 const detalhePrecoFinal = document.querySelector("#detalhePrecoFinal");
 
-// Modal de exclusão
+// MODAL DE EXCLUSÃO
 const modalExcluir = document.querySelector("#modalExcluir");
 const nomeProdutoExcluir = document.querySelector("#nomeProdutoExcluir");
 const botaoConfirmarExclusao = document.querySelector("#botaoConfirmarExclusao");
@@ -63,7 +62,7 @@ const botaoConfirmarExclusao = document.querySelector("#botaoConfirmarExclusao")
 let idEmEdicao = null;
 let idParaExcluir = null;
 
-//   MENSAGENS E ERROS
+// MENSAGENS E ERROS
 function limparErros() {
     erroNome.textContent = "";
     erroCategoria.textContent = "";
@@ -77,11 +76,11 @@ function limparErros() {
     campoDesconto.classList.remove("is-invalid");
     campoAcabamento.classList.remove("is-invalid");
 }
-
+// LIMPAR MENSAGENS
 function limparMensagens() {
     areaMensagens.textContent = "";
 }
-
+// MOSTRAR MENSAGENS
 function mostrarMensagem(texto, tipo) {
     limparMensagens();
 
@@ -100,7 +99,7 @@ function mostrarMensagem(texto, tipo) {
     areaMensagens.append(alerta);
 }
 
-//   VALIDAÇÃO cadastro e edição
+//   VALIDAÇÃO
 function validarCampos() {
     limparErros();
     let valido = true;
@@ -157,7 +156,7 @@ function validarCampos() {
     return valido;
 }
 
-// FORMULÁRIO mostrar/ocultar, limpar e modo de edição
+// MOSTRAR/OCULTAR FORM
 function atualizarTextoBotaoFormulario() {
     if (areaFormulario.classList.contains("d-none")) {
         botaoAlternarFormulario.textContent = "Mostrar formulário";
@@ -165,12 +164,12 @@ function atualizarTextoBotaoFormulario() {
         botaoAlternarFormulario.textContent = "Ocultar formulário";
     }
 }
-
+// ALTERNAR FORM
 function alternarFormulario() {
     areaFormulario.classList.toggle("d-none");
     atualizarTextoBotaoFormulario();
 }
-
+// LIMPAR FORM
 function limparFormulario() {
     campoNome.value = "";
     campoCategoria.value = "";
@@ -178,7 +177,7 @@ function limparFormulario() {
     campoDesconto.value = "";
     campoAcabamento.value = "";
 }
-
+// INICIA EDICÃO
 function iniciarEdicao(idProduto) {
     const produto = produtos.find(function (p) {
         return p.id === idProduto;
@@ -209,7 +208,7 @@ function iniciarEdicao(idProduto) {
     areaFormulario.scrollIntoView({ behavior: "smooth" });
     campoNome.focus({ preventScroll: true });
 }
-
+// SAIR DO MODO EDICÃO
 function sairDoModoEdicao() {
     idEmEdicao = null;
 
@@ -233,7 +232,7 @@ function lerDadosDoFormulario() {
         acabamento: campoAcabamento.value.trim()
     };
 }
-
+// CADASTRAR PROD
 function cadastrarProduto(dados) {
     const novoProduto = {
         id: proximoId.valor,
@@ -251,7 +250,7 @@ function cadastrarProduto(dados) {
     campoNome.focus();
     mostrarMensagem("Produto cadastrado com sucesso!", "success");
 }
-
+// SALVAR EDIÇÃO
 function salvarEdicao(dados) {
     const produto = produtos.find(function (p) {
         return p.id === idEmEdicao;
@@ -273,7 +272,7 @@ function salvarEdicao(dados) {
     sairDoModoEdicao();
     mostrarMensagem("Produto atualizado com sucesso!", "success");
 }
-
+// TRATA OS EVENTOS DO FORM
 function tratarEnvioDoFormulario(evento) {
     evento.preventDefault();
 
@@ -291,13 +290,12 @@ function tratarEnvioDoFormulario(evento) {
 
     listarCatalogo();
 }
-
 // EXCLUSÃO
 function abrirConfirmacaoDeExclusao(produto) {
     idParaExcluir = produto.id;
     nomeProdutoExcluir.textContent = produto.nome;
 }
-
+// CONFIRMAR EXCLUSÃO
 function confirmarExclusao() {
     if (idParaExcluir === null) {
         return;
@@ -435,19 +433,19 @@ function criarCard(produto) {
     return coluna;
 }
 
-//   BUSCA FILTRO E ORDENAÇÃO
+// BUSCA FILTRO E ORDENAÇÃO
 function filtrarProdutos() {
     const termoBusca = filtroBusca.value.trim().toLowerCase();
     const categoriaSelecionada = filtroCategoria.value;
 
-    // cria uma lista nova; o array original não é alterado
+    // cria uma lista nova o array original não é alterado
     return produtos.filter(function (produto) {
         const nomeConfere = produto.nome.toLowerCase().includes(termoBusca);
         const categoriaConfere = categoriaSelecionada === "" || produto.categoria === categoriaSelecionada;
         return nomeConfere && categoriaConfere;
     });
 }
-
+// ORDENAR PRODUTOS
 function ordenarProdutos(lista) {
     const criterio = filtroOrdem.value;
     const copia = [...lista];
@@ -481,7 +479,7 @@ function contarPorCategoria(categoria) {
     }
     return quantidade;
 }
-
+// ATUALIZAR CONTADORES
 function atualizarContadores(quantidadeExibida) {
     contadorTotal.textContent = "Total cadastrado: " + produtos.length;
     contadorExibidos.textContent = "Exibidos: " + quantidadeExibida;
