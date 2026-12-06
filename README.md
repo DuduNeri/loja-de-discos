@@ -28,13 +28,15 @@ A aplicação permite cadastrar produtos e visualizá-los em um catálogo com ca
 ## Estrutura do projeto
 
 ```
-loja-de-discos/
-├── index.html
+loja-de-instrumentos/
+├── index.html              # página principal (navbar, hero, cadastro, catálogo, modais)
+├── style/
+│   └── style.css           # estilos personalizados (gradientes, barras de som, botões)
 └── scripts/
-    ├── database.js    # lista de produtos e controle do próximo ID
-    ├── calculo.js     # preço final e formatação de moeda e percentual
-    ├── produtos.js    # formulário: validação e cadastro
-    └── catalogo.js    # renderização dos cards e modal de detalhes
+    ├── calculo.js          # funções de cálculo (preço final, formatação de moeda e percentual)
+    ├── database.js         # "base de dados" em memória (array de produtos e gerador de ID)
+    └── principal.js        # lógica principal: renderização dos cards, CRUD, filtros, ordenação e modais
+    
 ```
 
 ## Como executar
