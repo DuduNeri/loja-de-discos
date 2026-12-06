@@ -480,7 +480,7 @@ function atualizarContadores(quantidadeExibida) {
     contadorExibidos.textContent = "Exibidos: " + quantidadeExibida;
     contadorCordas.textContent = "Instrumentos de cordas: " + contarPorCategoria("Cordas");
     contadorPercussao.textContent = "Instrumentos de percussão: " + contarPorCategoria("Percussão");
-    contadorAcessorios.textContent = "Instrumentos de acessórios: " + contarPorCategoria("Acessórios");
+    condadorAcessorio.textContent = "Instrumentos de acessórios: " + contarPorCategoria("Acessórios");
 }
 
 // LISTAGEM DO CATÁLOGO
