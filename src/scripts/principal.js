@@ -1,6 +1,3 @@
-import { produtos, proximoId } from "./database.js";
-import { calcularPrecoFinal, formatarMoeda, formatarPercentual } from "./calculo.js";
-
 //   ESTILO DE CADA CATEGORIA
 const estiloCategoria = {
     "Cordas": { badge: "text-bg-primary", fundo: "bg-primary-subtle", texto: "text-primary-emphasis", icone: "bi-music-note-beamed" },
@@ -305,13 +302,9 @@ function confirmarExclusao() {
         return p.id === idParaExcluir;
     });
 
-    const restantes = produtos.filter(function (p) {
+    produtos = produtos.filter(function (p) {
         return p.id !== idParaExcluir;
     });
-    produtos.length = 0;
-    for (const produto of restantes) {
-        produtos.push(produto);
-    }
 
     if (idEmEdicao === idParaExcluir) {
         sairDoModoEdicao();
@@ -468,7 +461,6 @@ function ordenarProdutos(lista) {
         }
         return a.nome.localeCompare(b.nome, "pt-BR");
     });
-    console.log(produtos)
     return copia;
 }
 
