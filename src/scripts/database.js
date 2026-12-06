@@ -7,4 +7,4 @@ export const produtos = [
     { id: 6, nome: 'Zabumba', categoria: 'Percussão', acabamento: 'Preto fosco', preco: 100.00, desconto: 0 }
 ];
 
-export const proximoId = { valor: 5 };
+export const proximoId = { valor: 7 };

@@ -463,9 +463,12 @@ function ordenarProdutos(lista) {
         if (criterio === "desconto") {
             return b.desconto - a.desconto || a.nome.localeCompare(b.nome, "pt-BR");
         }
+        if (criterio === "ultimoAdicionado") {
+            return b.id - a.id;
+        }
         return a.nome.localeCompare(b.nome, "pt-BR");
     });
-
+    console.log(produtos)
     return copia;
 }
 
