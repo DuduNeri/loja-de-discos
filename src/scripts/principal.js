@@ -5,7 +5,6 @@ const estiloCategoria = {
     "Acessórios": { badge: "text-bg-info", fundo: "bg-info-subtle", texto: "text-info-emphasis", icone: "bi-sliders" }
 };
 const estiloPadrao = { badge: "text-bg-secondary", fundo: "bg-secondary-subtle", texto: "text-secondary-emphasis", icone: "bi-box" };
-
 // FORMULÁRIO
 const botaoAlternarFormulario = document.querySelector("#botaoAlternarFormulario");
 const areaFormulario = document.querySelector("#areaFormulario");
@@ -26,7 +25,6 @@ const erroDesconto = document.querySelector("#erroDesconto");
 const erroAcabamento = document.querySelector("#erroAcabamento");
 
 const areaMensagens = document.querySelector("#areaMensagens");
-
 // CATALOGO
 const formularioFiltros = document.querySelector("#formularioFiltros");
 const filtroBusca = document.querySelector("#filtroBusca");
@@ -34,14 +32,12 @@ const filtroCategoria = document.querySelector("#filtroCategoria");
 const filtroOrdem = document.querySelector("#filtroOrdem");
 const listaProdutos = document.querySelector("#listaProdutos");
 const catalogoVazio = document.querySelector("#catalogoVazio");
-
 // CONTADORES
 const contadorTotal = document.querySelector("#contadorTotal");
 const contadorExibidos = document.querySelector("#contadorExibidos");
 const contadorCordas = document.querySelector("#contadorCordas");
 const contadorPercussao = document.querySelector("#contadorPercussao");
 const condadorAcessorio = document.querySelector("#contadorAcessorios")
-
 // MODAL DE DETALHES
 const detalheId = document.querySelector("#detalheId");
 const detalheNome = document.querySelector("#detalheNome");
@@ -50,7 +46,6 @@ const detalhePreco = document.querySelector("#detalhePreco");
 const detalheDesconto = document.querySelector("#detalheDesconto");
 const detalheAcabamento = document.querySelector("#detalheAcabamento");
 const detalhePrecoFinal = document.querySelector("#detalhePrecoFinal");
-
 // MODAL DE EXCLUSÃO
 const modalExcluir = document.querySelector("#modalExcluir");
 const nomeProdutoExcluir = document.querySelector("#nomeProdutoExcluir");
@@ -58,7 +53,6 @@ const botaoConfirmarExclusao = document.querySelector("#botaoConfirmarExclusao")
 
 let idEmEdicao = null;
 let idParaExcluir = null;
-
 // MENSAGENS E ERROS
 function limparErros() {
     erroNome.textContent = "";
@@ -95,8 +89,7 @@ function mostrarMensagem(texto, tipo) {
 
     areaMensagens.append(alerta);
 }
-
-//   VALIDAÇÃO
+//  VALIDAÇÃO
 function validarCampos() {
     limparErros();
     let valido = true;
@@ -152,7 +145,6 @@ function validarCampos() {
 
     return valido;
 }
-
 // MOSTRAR/OCULTAR FORM
 function atualizarTextoBotaoFormulario() {
     if (areaFormulario.classList.contains("d-none")) {
@@ -218,7 +210,6 @@ function sairDoModoEdicao() {
     botaoCancelarEdicao.classList.add("d-none");
     areaFormulario.classList.remove("modo-edicao");
 }
-
 //   CADASTRO E EDIÇÃO
 function lerDadosDoFormulario() {
     return {
@@ -319,7 +310,6 @@ function confirmarExclusao() {
     idParaExcluir = null;
     listarCatalogo();
 }
-
 // MODAL DE DETALHES
 function preencherModalDetalhes(produto) {
     detalheId.textContent = produto.id;
@@ -330,7 +320,6 @@ function preencherModalDetalhes(produto) {
     detalheAcabamento.textContent = produto.acabamento;
     detalhePrecoFinal.textContent = formatarMoeda(calcularPrecoFinal(produto.preco, produto.desconto));
 }
-
 // CARDS
 function criarCard(produto) {
     const estilo = estiloCategoria[produto.categoria] || estiloPadrao;
@@ -425,7 +414,6 @@ function criarCard(produto) {
 
     return coluna;
 }
-
 // BUSCA FILTRO E ORDENAÇÃO
 function filtrarProdutos() {
     const termoBusca = filtroBusca.value.trim().toLowerCase();
@@ -463,7 +451,6 @@ function ordenarProdutos(lista) {
     });
     return copia;
 }
-
 // CONTADORES
 function contarPorCategoria(categoria) {
     let quantidade = 0;
@@ -482,7 +469,6 @@ function atualizarContadores(quantidadeExibida) {
     contadorPercussao.textContent = "Instrumentos de percussão: " + contarPorCategoria("Percussão");
     condadorAcessorio.textContent = "Instrumentos de acessórios: " + contarPorCategoria("Acessórios");
 }
-
 // LISTAGEM DO CATÁLOGO
 function listarCatalogo() {
     const produtosFiltrados = filtrarProdutos();
@@ -503,7 +489,6 @@ function listarCatalogo() {
 
     atualizarContadores(produtosFiltrados.length);
 }
-
 // EVENTOS
 formularioProduto.addEventListener("submit", tratarEnvioDoFormulario);
 
